@@ -61,6 +61,9 @@ export interface CheckoutParameter {
   origin: string;
   /** Pfad der Kasse, zu dem "Abbrechen" bei Stripe zurueckfuehrt */
   abbruchPfad: string;
+  /** Pfad der Seite nach erfolgreicher Zahlung, Standard die Erfolgsseite der Website.
+   * Die App nutzt eine eigene Seite, die in die App zurueckleitet. */
+  erfolgPfad?: string;
 }
 
 /** Einzelstunde: vor der Zahlung pruefen, ob der Platz noch frei ist. */
@@ -118,7 +121,7 @@ export async function starteCheckout(p: CheckoutParameter): Promise<string> {
       payment_intent_data: { description: `${p.titel} (${bestellung.id})`, metadata: { bestellungId: bestellung.id } },
       locale: "de",
       // {CHECKOUT_SESSION_ID} ersetzt Stripe selbst, die Klammern bleiben unkodiert.
-      success_url: `${p.origin}/${p.standortSlug}/kasse/erfolg?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${p.origin}${p.erfolgPfad ?? `/${p.standortSlug}/kasse/erfolg`}?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${p.origin}${p.abbruchPfad}`,
     });
     if (!session.url) throw new Error("Stripe hat keine Zahlungsadresse geliefert.");

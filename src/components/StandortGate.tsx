@@ -26,7 +26,7 @@ export default function StandortGate({ standorte }: { standorte: GateStandort[] 
   const router = useRouter();
   const ersterLink = useRef<HTMLDivElement>(null);
 
-  const ausgenommen = pathname === "/" || pathname.startsWith("/admin") || pathname.startsWith("/api");
+  const ausgenommen = pathname === "/" || pathname.startsWith("/admin") || pathname.startsWith("/api") || pathname.startsWith("/app/");
 
   useEffect(() => {
     if (ausgenommen) return;
