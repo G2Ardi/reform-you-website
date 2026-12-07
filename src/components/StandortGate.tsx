@@ -26,7 +26,9 @@ export default function StandortGate({ standorte }: { standorte: GateStandort[] 
   const router = useRouter();
   const ersterLink = useRef<HTMLDivElement>(null);
 
-  const ausgenommen = pathname === "/" || pathname.startsWith("/admin") || pathname.startsWith("/api") || pathname.startsWith("/app/");
+  // Rechtstexte bleiben ohne Standortabfrage erreichbar (Links aus der App und aus Mails)
+  const rechtlich = ["/agb", "/impressum", "/datenschutz"].some((s) => pathname.endsWith(s));
+  const ausgenommen = pathname === "/" || pathname.startsWith("/admin") || pathname.startsWith("/api") || pathname.startsWith("/app/") || rechtlich;
 
   useEffect(() => {
     if (ausgenommen) return;

@@ -65,7 +65,10 @@ export async function DELETE(req: Request) {
       });
     }
 
-    // Offene Codes gehören der Person, die gelöscht wird: Bezug entfernen.
+    // Offene Codes der Person werden gesperrt, sonst ließe sich ein Willkommenscode über ein
+    // neues Konto mit anderer Handynummer nutzen. Die Handynummer bleibt erfasst, damit sie
+    // keinen zweiten Willkommenscode bekommt. Der Personenbezug (Konto, E-Mail) entfällt.
+    await prisma.freikurs.updateMany({ where: { kundeId: kunde.id, status: "OFFEN" }, data: { status: "GESPERRT" } });
     await prisma.freikurs.updateMany({ where: { kundeId: kunde.id }, data: { kundeId: null, email: null } });
     await prisma.kunde.delete({ where: { id: kunde.id } });
     return ok({ ok: true });
