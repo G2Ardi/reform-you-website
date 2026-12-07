@@ -27,6 +27,9 @@ export async function POST(req: Request) {
     if (!auswahl) return fehler("Die Auswahl ist ungültig.");
     const code = text(d.code);
     const standortSlug = text(d.standort) || "wassenberg";
+    // Rückkehradresse der App (nur App-Schemas), damit die Zahlungsseite zurück in die App leiten kann
+    const rueckkehr = /^(reformyou|exp|exps):[/][/][A-Za-z0-9.:_/-]{0,150}$/.test(text(d.rueckkehr)) ? text(d.rueckkehr) : "";
+    const rParam = rueckkehr ? `r=${encodeURIComponent(rueckkehr)}` : "";
 
     const u = await erstelleKasseUebersicht(auswahl, code);
     if (u.gutscheinFehler) throw new GutscheinFehler(u.gutscheinFehler);
@@ -47,8 +50,8 @@ export async function POST(req: Request) {
         gutscheinCode: u.gutschein?.code ?? null,
         gutscheinAbzugCent: u.gutschein?.abzugCent ?? 0,
         origin: ermittleOrigin(req),
-        abbruchPfad: "/app/zahlung?abgebrochen=1",
-        erfolgPfad: "/app/zahlung",
+        abbruchPfad: `/app/zahlung?abgebrochen=1${rParam ? `&${rParam}` : ""}`,
+        erfolgPfad: `/app/zahlung${rParam ? `?${rParam}` : ""}`,
       });
       return ok({ zahlungUrl });
     }

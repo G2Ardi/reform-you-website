@@ -11,9 +11,11 @@ export const dynamic = "force-dynamic";
 export default async function AppZahlungPage({
   searchParams,
 }: {
-  searchParams: Promise<{ session_id?: string; abgebrochen?: string }>;
+  searchParams: Promise<{ session_id?: string; abgebrochen?: string; r?: string }>;
 }) {
-  const { session_id: sessionId, abgebrochen } = await searchParams;
+  const { session_id: sessionId, abgebrochen, r } = await searchParams;
+  // Nur Adressen der App zulassen, sonst Standard
+  const basisZiel = r && /^(reformyou|exp|exps):[/][/][A-Za-z0-9.:_/-]{0,150}$/.test(r) ? r : "reformyou://zahlung";
 
   let ergebnis: "ok" | "abgebrochen" | "offen" | "fehler" = "offen";
   if (abgebrochen) {
@@ -30,7 +32,7 @@ export default async function AppZahlungPage({
     ergebnis = "fehler";
   }
 
-  const ziel = `reformyou://zahlung?ergebnis=${ergebnis}`;
+  const ziel = `${basisZiel}${basisZiel.includes("?") ? "&" : "?"}ergebnis=${ergebnis}`;
   const text =
     ergebnis === "ok"
       ? "Danke, deine Zahlung ist angekommen."

@@ -102,6 +102,7 @@ export async function starteCheckout(p: CheckoutParameter): Promise<string> {
     },
   });
 
+  const erfolgBasis = p.erfolgPfad ?? `/${p.standortSlug}/kasse/erfolg`;
   try {
     const session = await getStripe().checkout.sessions.create({
       mode: "payment",
@@ -121,7 +122,7 @@ export async function starteCheckout(p: CheckoutParameter): Promise<string> {
       payment_intent_data: { description: `${p.titel} (${bestellung.id})`, metadata: { bestellungId: bestellung.id } },
       locale: "de",
       // {CHECKOUT_SESSION_ID} ersetzt Stripe selbst, die Klammern bleiben unkodiert.
-      success_url: `${p.origin}${p.erfolgPfad ?? `/${p.standortSlug}/kasse/erfolg`}?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${p.origin}${erfolgBasis}${erfolgBasis.includes("?") ? "&" : "?"}session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${p.origin}${p.abbruchPfad}`,
     });
     if (!session.url) throw new Error("Stripe hat keine Zahlungsadresse geliefert.");
