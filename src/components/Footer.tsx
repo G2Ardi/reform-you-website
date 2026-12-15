@@ -87,7 +87,7 @@ export default function Footer({ standort, bookingUrl }: FooterProps) {
                 <Link href={effektiveBookingUrl}>Online buchen</Link>
               </li>
               <li>
-                <Link href={`${basis}/konto/profil`}>Mein Konto</Link>
+                <Link href={`${basis}/konto/login`} rel="nofollow">Mein Konto</Link>
               </li>
               <li>
                 <Link href={`${basis}/gutschein`}>Gutschein</Link>

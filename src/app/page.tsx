@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import Header from "@/components/Header";
 import JsonLd from "@/components/JsonLd";
 import { organisationJsonLd } from "@/lib/seo";
@@ -47,6 +48,24 @@ export default async function StandortauswahlPage() {
           />
         </div>
       </main>
+      <footer className="foot" style={{ paddingBlock: "var(--s3)" }}>
+        <div className="shell">
+          <div className="foot-end">
+            <p>&copy; 2026 Reform You Pilates Studio</p>
+            <ul>
+              <li>
+                <Link href="/wassenberg/impressum">Impressum</Link>
+              </li>
+              <li>
+                <Link href="/wassenberg/agb">AGB</Link>
+              </li>
+              <li>
+                <Link href="/wassenberg/datenschutz">Datenschutz</Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }

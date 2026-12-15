@@ -131,6 +131,20 @@ export function standortJsonLd(s: StandortDaten) {
     ...(s.strasse && s.plz && s.ort
       ? { address: { "@type": "PostalAddress", streetAddress: s.strasse, postalCode: s.plz, addressLocality: s.ort, addressCountry: "DE" } }
       : {}),
+    ...(s.strasse && s.plz && s.ort
+      ? { hasMap: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${s.strasse}, ${s.plz} ${s.ort}`)}` }
+      : {}),
+    ...(s.telefon || s.email
+      ? {
+          contactPoint: {
+            "@type": "ContactPoint",
+            contactType: "customer service",
+            availableLanguage: "de",
+            ...(s.telefon ? { telephone: s.telefon } : {}),
+            ...(s.email ? { email: s.email } : {}),
+          },
+        }
+      : {}),
     parentOrganization: { "@type": "Organization", name: "Reform You Pilates Studios", url: basis },
   };
 }

@@ -14,7 +14,7 @@ interface HeaderProps {
 }
 
 export default function Header({ standort = null, solid = false, bookingUrl }: HeaderProps) {
-  const effektiveBookingUrl = bookingUrl ?? (standort ? `/${standort.slug}/buchen` : "https://www.reform-you.de/book-online");
+  const effektiveBookingUrl = bookingUrl ?? (standort ? `/${standort.slug}/buchen` : "/wassenberg/buchen");
   const [open, setOpen] = useState(false);
   const burgerRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
@@ -96,7 +96,7 @@ export default function Header({ standort = null, solid = false, bookingUrl }: H
                   {l.label}
                 </Link>
               ))}
-              <Link href={`/${standort.slug}/konto/profil`}>Mein Konto</Link>
+              <Link href={`/${standort.slug}/konto/login`} rel="nofollow">Mein Konto</Link>
               <Link className="nav-cta" href={effektiveBookingUrl}>
                 Termin buchen
               </Link>

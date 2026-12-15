@@ -7,6 +7,7 @@ import Reveal from "@/components/Reveal";
 import FigurePlaceholder from "@/components/FigurePlaceholder";
 import TestmodusHinweis from "@/components/TestmodusHinweis";
 import { getStandortBySlug } from "@/lib/repositories/standorte";
+import { getEingeloggterKunde } from "@/lib/auth/session";
 import { CREDITS_KATALOG, type KaufbareCredits } from "@/lib/credits";
 import { formatPreis } from "@/lib/format";
 import { mwstHinweis } from "@/lib/mwst";
@@ -27,6 +28,7 @@ export default async function CreditsPage({
   const standort = await getStandortBySlug(slug);
   if (!standort) notFound();
 
+  const angemeldet = Boolean(await getEingeloggterKunde());
   const hatKurse = standort.kurse.length > 0;
   const pakete = Object.entries(CREDITS_KATALOG) as [KaufbareCredits, (typeof CREDITS_KATALOG)[KaufbareCredits]][];
 
@@ -92,7 +94,15 @@ export default async function CreditsPage({
                     <li>An beiden Standorten einlösbar</li>
                     <li>Eine Buchung kostet 1 Credit</li>
                   </ul>
-                  <Link className="btn" href={`/${standort.slug}/kasse?art=credits&typ=${typ}`}>
+                  <Link
+                    className="btn"
+                    href={
+                      angemeldet
+                        ? `/${standort.slug}/kasse?art=credits&typ=${typ}`
+                        : `/${standort.slug}/konto/login?weiter=${encodeURIComponent(`/${standort.slug}/kasse?art=credits&typ=${typ}`)}`
+                    }
+                    rel="nofollow"
+                  >
                     {p.label} kaufen
                   </Link>
                 </article>

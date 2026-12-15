@@ -145,8 +145,8 @@ export default async function KursePage({
                         </p>
                       ) : null}
                       <p>
-                        <a className="go" href="https://www.reform-you.de/book-online">
-                          Platz sichern
+                        <a className="go" href={`/${standort.slug}/kontakt`}>
+                          Platz anfragen
                         </a>
                       </p>
                     </div>

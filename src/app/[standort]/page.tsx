@@ -331,9 +331,9 @@ export default async function StartPage({
                       ) : null}
                     </p>
                     <p>
-                      <a className="go" href="https://www.reform-you.de/book-online">
-                        Platz sichern
-                      </a>
+                      <a className="go" href={`/${standort.slug}/kontakt`}>
+                          Platz anfragen
+                        </a>
                     </p>
                   </div>
                 </div>
