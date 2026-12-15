@@ -28,7 +28,7 @@ export async function POST(req: Request) {
     if (passwort.length < 8) return fehler("Das Passwort muss mindestens 8 Zeichen haben.");
     if (d.agb !== true) return fehler("Bitte den AGB zustimmen, sonst ist keine Buchung möglich.");
     if (d.mindestalter !== true) {
-      return fehler("Bitte bestätigen, dass du mindestens 16 Jahre alt bist (ggf. mit einem Elternteil).");
+      return fehler("Bitte bestätige, dass du mindestens 18 Jahre alt bist.");
     }
     if (istWegwerfAdresse(email)) {
       return fehler("Bitte eine echte E-Mail-Adresse verwenden. Wegwerf-Adressen werden nicht akzeptiert.");

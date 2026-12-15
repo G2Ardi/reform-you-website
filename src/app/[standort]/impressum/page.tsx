@@ -1,22 +1,15 @@
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
-import Flag from "@/components/Flag";
 import { getStandortBySlug } from "@/lib/repositories/standorte";
-import { unternehmen } from "@/lib/content/standorte-content";
+import { anbieter } from "@/lib/content/rechtstexte";
 
 export const dynamic = "force-dynamic";
 
-export default async function ImpressumPage({
-  params,
-}: {
-  params: Promise<{ standort: string }>;
-}) {
+export default async function ImpressumPage({ params }: { params: Promise<{ standort: string }> }) {
   const { standort: slug } = await params;
   const standort = await getStandortBySlug(slug);
   if (!standort) notFound();
-
-  const hatAdresse = standort.strasse && standort.plz && standort.ort;
 
   return (
     <>
@@ -30,7 +23,7 @@ export default async function ImpressumPage({
                   <p className="tag">Rechtliches</p>
                   <h1 className="t-1">impressum</h1>
                 </div>
-                <p className="lede">Angaben gemäß § 5 DDG.</p>
+                <p className="lede">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).</p>
               </div>
             </Reveal>
           </div>
@@ -41,102 +34,57 @@ export default async function ImpressumPage({
             <Reveal>
               <dl className="facts">
                 <div>
-                  <dt>Betreiber</dt>
+                  <dt>Anbieter</dt>
                   <dd>
-                    {unternehmen.name}
+                    {anbieter.name}
                     <br />
-                    {unternehmen.strasse}
+                    Inhaberin: {anbieter.inhaberin}
                     <br />
-                    {unternehmen.plz} {unternehmen.ort}
+                    Rechtsform: {anbieter.rechtsform}
                   </dd>
                 </div>
                 <div>
-                  <dt>Vertreten durch</dt>
-                  <dd>{unternehmen.vertretenDurch}</dd>
+                  <dt>Standort Wassenberg</dt>
+                  <dd>
+                    {anbieter.wassenberg.name}
+                    <br />
+                    {anbieter.wassenberg.strasse}
+                    <br />
+                    {anbieter.wassenberg.plz} {anbieter.wassenberg.ort}
+                    <br />
+                    Deutschland
+                  </dd>
                 </div>
                 <div>
-                  <dt>Studio {standort.name}</dt>
+                  <dt>Standort Wegberg</dt>
                   <dd>
-                    {hatAdresse ? (
-                      <>
-                        Reform You Pilates Studio
-                        <br />
-                        {standort.strasse}
-                        <br />
-                        {standort.plz} {standort.ort}
-                      </>
-                    ) : (
-                      <Flag>Adresse für {standort.name} noch offen</Flag>
-                    )}
+                    {anbieter.wegberg.name}
+                    <br />
+                    {anbieter.wegberg.strasse}
+                    <br />
+                    {anbieter.wegberg.plz} {anbieter.wegberg.ort}
+                    <br />
+                    Deutschland
                   </dd>
                 </div>
                 <div>
                   <dt>Kontakt</dt>
                   <dd>
-                    {standort.telefon ? (
-                      <>
-                        <a href={`tel:${standort.telefon.replace(/\s+/g, "")}`}>{standort.telefon}</a>
-                        <br />
-                      </>
-                    ) : null}
-                    {standort.email ? (
-                      <a href={`mailto:${standort.email}`}>{standort.email}</a>
-                    ) : (
-                      <Flag>Kontakt offen</Flag>
-                    )}
+                    Telefon: <a href={`tel:${anbieter.telefon.replace(/\s+/g, "")}`}>{anbieter.telefon}</a>
+                    <br />
+                    E-Mail: <a href={`mailto:${anbieter.email}`}>{anbieter.email}</a>
+                    <br />
+                    Website: {anbieter.website}
                   </dd>
                 </div>
                 <div>
-                  <dt>Umsatzsteuer-Identifikationsnummer</dt>
-                  <dd>{unternehmen.ustId}</dd>
-                </div>
-                <div>
-                  <dt>Verantwortlich nach § 18 Abs. 2 MStV</dt>
+                  <dt>Verbraucherstreitbeilegung</dt>
                   <dd>
-                    {unternehmen.vertretenDurch}
-                    <br />
-                    {hatAdresse ? (
-                      <>
-                        {standort.strasse}, {standort.plz} {standort.ort}
-                      </>
-                    ) : (
-                      <Flag>Adresse noch offen</Flag>
-                    )}
+                    Wir sind weder verpflichtet noch bereit, an einem Streitbeilegungsverfahren vor einer
+                    Verbraucherschlichtungsstelle teilzunehmen.
                   </dd>
                 </div>
               </dl>
-            </Reveal>
-          </div>
-        </section>
-
-        <section className="band">
-          <div className="shell">
-            <Reveal>
-              <div className="split">
-                <div className="stack-3">
-                  <p className="tag">Offen</p>
-                  <h2 className="t-2">was noch fehlt</h2>
-                </div>
-                <div className="stack-3">
-                  <p>Für eine vollständige Rechtsseite fehlen noch:</p>
-                  <ul className="list">
-                    <li>
-                      Handelsregister und Registernummer der GmbH{" "}
-                      <Flag>offen</Flag>
-                    </li>
-                    <li>
-                      Datenschutzerklärung als eigene Seite <Flag>offen</Flag>
-                    </li>
-                    <li>
-                      Hinweis zur Streitschlichtung, falls gewünscht{" "}
-                      <Flag>offen</Flag>
-                    </li>
-                  </ul>
-                  <p className="small muted">
-                    Diese Punkte sollte eine Rechtsberatung prüfen, nicht wir.
-                  </p>
-                </div>
-              </div>
             </Reveal>
           </div>
         </section>

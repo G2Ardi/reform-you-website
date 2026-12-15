@@ -40,8 +40,7 @@ export default async function RegistrierenPage({
                 <p className="tag">Konto</p>
                 <h1 className="t-1">konto anlegen</h1>
                 <p className="lede">
-                  Buchen geht nur mit Konto, kein Gast-Checkout. Ab 16 Jahren, jüngere mit einem
-                  Elternteil.
+                  Buchen geht nur mit Konto, kein Gast-Checkout. Ab 18 Jahren.
                 </p>
               </div>
             </Reveal>
@@ -83,12 +82,13 @@ export default async function RegistrierenPage({
               </div>
               <div className="form-row-inline">
                 <input id="mindestalter" name="mindestalter" type="checkbox" required />
-                <label htmlFor="mindestalter">Ich bin mindestens 16 Jahre alt (ggf. mit einem Elternteil).</label>
+                <label htmlFor="mindestalter">Ich bin mindestens 18 Jahre alt.</label>
               </div>
               <div className="form-row-inline">
                 <input id="agb" name="agb" type="checkbox" required />
                 <label htmlFor="agb">
-                  Ich akzeptiere die <Link href={`/${standort.slug}/agb`}>AGB</Link>.
+                  Ich akzeptiere die <Link href={`/${standort.slug}/agb`}>AGB</Link> und habe die{" "}
+                  <Link href={`/${standort.slug}/datenschutz`}>Datenschutzerklärung</Link> zur Kenntnis genommen.
                 </label>
               </div>
             </ActionForm>

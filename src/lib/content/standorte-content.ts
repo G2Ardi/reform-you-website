@@ -121,7 +121,7 @@ const reformerKurse: KursContent[] = [
     hinweis: "kein Vorwissen nötig",
     offenerHinweis: "Dauer (50 Minuten) von Janina noch zu bestätigen",
     reihenfolge: 0,
-    preisEinzelCent: 2600,
+    preisEinzelCent: 2500,
     karteGueltig: true,
     karteGueltigOffen: false,
     kapazitaetStandard: 6,
@@ -139,7 +139,7 @@ const reformerKurse: KursContent[] = [
     hinweis: "Grundlagen vorausgesetzt",
     offenerHinweis: "Dauer (50 Minuten) von Janina noch zu bestätigen",
     reihenfolge: 1,
-    preisEinzelCent: 2600,
+    preisEinzelCent: 2500,
     karteGueltig: true,
     karteGueltigOffen: false,
     kapazitaetStandard: 6,
@@ -157,7 +157,7 @@ const reformerKurse: KursContent[] = [
     hinweis: "Grundlagen vorausgesetzt",
     offenerHinweis: "Dauer (50 Minuten) von Janina noch zu bestätigen",
     reihenfolge: 2,
-    preisEinzelCent: 2600,
+    preisEinzelCent: 2500,
     karteGueltig: true,
     karteGueltigOffen: false,
     kapazitaetStandard: 6,
@@ -175,7 +175,7 @@ const reformerKurse: KursContent[] = [
     hinweis: null,
     offenerHinweis: "Dauer (50 Minuten) von Janina noch zu bestätigen",
     reihenfolge: 3,
-    preisEinzelCent: 2600,
+    preisEinzelCent: 2500,
     karteGueltig: true,
     karteGueltigOffen: false,
     kapazitaetStandard: 6,
@@ -224,7 +224,7 @@ const wassenbergPreise: PreisContent[] = [
   {
     typ: "EINZELSTUNDE",
     bezeichnung: "Reformer Basics, Reformer Flow, Reformer Cardio (Jumpboard), Reformer Deep Stretch",
-    betragCent: 2600,
+    betragCent: 2500,
     einheit: "pro Einzelstunde",
     hinweis: null,
     offen: false,
@@ -240,7 +240,7 @@ const wassenbergPreise: PreisContent[] = [
   {
     typ: "KARTE",
     bezeichnung: "5 Credits",
-    betragCent: 12500,
+    betragCent: 12000,
     einheit: "3 Monate gültig",
     hinweis:
       "Gilt für die vier Reformer-Kurse, an beiden Standorten einlösbar. Pilates x Mommy & Mini ist nur als Einzelstunde buchbar.",
@@ -249,7 +249,7 @@ const wassenbergPreise: PreisContent[] = [
   {
     typ: "KARTE",
     bezeichnung: "10 Credits",
-    betragCent: 23000,
+    betragCent: 21500,
     einheit: "6 Monate gültig",
     hinweis:
       "Gilt für die vier Reformer-Kurse, an beiden Standorten einlösbar. Pilates x Mommy & Mini ist nur als Einzelstunde buchbar.",

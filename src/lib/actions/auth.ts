@@ -38,7 +38,7 @@ export async function registrierenAction(
     return { fehler: "Bitte den AGB zustimmen, sonst ist keine Buchung möglich." };
   }
   if (!mindestalter) {
-    return { fehler: "Bitte bestätigen, dass Sie mindestens 16 Jahre alt sind (ggf. mit einem Elternteil)." };
+    return { fehler: "Bitte bestätigen, dass Sie mindestens 18 Jahre alt sind." };
   }
 
   if (istWegwerfAdresse(email)) {
