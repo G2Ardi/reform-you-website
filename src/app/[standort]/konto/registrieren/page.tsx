@@ -86,11 +86,12 @@ export default async function RegistrierenPage({
               </div>
               <div className="form-row-inline">
                 <input id="agb" name="agb" type="checkbox" required />
-                <label htmlFor="agb">
-                  Ich akzeptiere die <Link href={`/${standort.slug}/agb`}>AGB</Link> und habe die{" "}
-                  <Link href={`/${standort.slug}/datenschutz`}>Datenschutzerklärung</Link> zur Kenntnis genommen.
-                </label>
+                <label htmlFor="agb">Ich akzeptiere die AGB und habe die Datenschutzerklärung zur Kenntnis genommen.</label>
               </div>
+              <p className="small muted">
+                Nachlesen: <Link href={`/${standort.slug}/agb`}>AGB</Link> und{" "}
+                <Link href={`/${standort.slug}/datenschutz`}>Datenschutzerklärung</Link>.
+              </p>
             </ActionForm>
             <p className="small muted" style={{ marginTop: "var(--s3)" }}>
               Schon ein Konto? <Link className="go" href={`/${standort.slug}/konto/login${weiter ? `?weiter=${encodeURIComponent(weiter)}` : ""}`}>Zum Login</Link>

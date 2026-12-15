@@ -1,12 +1,33 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/cormorant-garamond/wght.css";
-import "@fontsource-variable/cormorant-garamond/wght-italic.css";
-import "@fontsource-variable/jost/wght.css";
+import localFont from "next/font/local";
 import "./globals.css";
 import MotionSetup from "@/components/MotionSetup";
 import StandortGate from "@/components/StandortGate";
 import { getAlleStandorte } from "@/lib/repositories/standorte";
 import { basisUrl } from "@/lib/seo";
+
+/**
+ * Schriften liegen im Projekt (src/fonts) und werden vom eigenen Server
+ * ausgeliefert, nur der lateinische Zeichensatz, mit Vorladen und passendem
+ * Ersatz, damit beim Laden nichts springt. Cormorant Garamond für Überschriften,
+ * Jost für Text, beide als variable Schrift.
+ */
+const cormorant = localFont({
+  src: [
+    { path: "../fonts/cormorant-garamond-latin-wght-normal.woff2", style: "normal", weight: "300 700" },
+    { path: "../fonts/cormorant-garamond-latin-wght-italic.woff2", style: "italic", weight: "300 700" },
+  ],
+  variable: "--font-cormorant",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
+});
+
+const jost = localFont({
+  src: [{ path: "../fonts/jost-latin-wght-normal.woff2", style: "normal", weight: "100 900" }],
+  variable: "--font-jost",
+  display: "swap",
+  adjustFontFallback: "Arial",
+});
 
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -47,7 +68,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     // suppressHydrationWarning nur hier, weil BootstrapScript oben bewusst
     // Klasse und Attribut auf <html> setzt, bevor React hydratisiert.
-    <html lang="de" suppressHydrationWarning>
+    <html lang="de" className={`${cormorant.variable} ${jost.variable}`} suppressHydrationWarning>
       <head>
       </head>
       <body>
