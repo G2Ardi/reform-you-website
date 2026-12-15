@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { metaFuer } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
@@ -8,6 +10,11 @@ import { getEingeloggterKunde } from "@/lib/auth/session";
 import { GUTSCHEIN_GUELTIGKEIT_JAHRE } from "@/lib/credits";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ standort: string }> }): Promise<Metadata> {
+  const { standort } = await params;
+  return metaFuer(standort, "gutschein");
+}
 
 export default async function GutscheinPage({
   params,

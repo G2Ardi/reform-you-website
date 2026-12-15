@@ -1,22 +1,9 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
 import { getStandortBySlug } from "@/lib/repositories/standorte";
 
 export const dynamic = "force-dynamic";
-
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ standort: string }>;
-}): Promise<Metadata> {
-  const { standort: slug } = await params;
-  const standort = await getStandortBySlug(slug);
-  return {
-    title: standort ? standort.name : "Standort nicht gefunden",
-  };
-}
 
 export default async function StandortLayout({
   children,

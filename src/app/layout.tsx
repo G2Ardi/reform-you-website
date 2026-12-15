@@ -1,5 +1,4 @@
-import type { Metadata } from "next";
-import Script from "next/script";
+import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/cormorant-garamond/wght.css";
 import "@fontsource-variable/cormorant-garamond/wght-italic.css";
 import "@fontsource-variable/jost/wght.css";
@@ -7,14 +6,23 @@ import "./globals.css";
 import MotionSetup from "@/components/MotionSetup";
 import StandortGate from "@/components/StandortGate";
 import { getAlleStandorte } from "@/lib/repositories/standorte";
+import { basisUrl } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: {
-    default: "Reform You Pilates Studio",
-    template: "%s – Reform You Pilates Studio",
-  },
-  description:
-    "Reformer Pilates in kleinen Gruppen. Standorte Wassenberg und Wegberg.",
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    metadataBase: new URL(basisUrl()),
+    title: { default: "Reform You Pilates Studio", template: "%s | Reform You Pilates Studio" },
+    description: "Reformer Pilates in kleinen Gruppen. Standorte Wassenberg und Wegberg.",
+    applicationName: "Reform You",
+    authors: [{ name: "Reform You Pilates Studios" }],
+    formatDetection: { telephone: false },
+  };
+}
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#FDF9F2",
 };
 
 /**
@@ -30,15 +38,8 @@ export const metadata: Metadata = {
  * ein rohes <script>-Tag, siehe Kommentar der Vorversion: ein rohes Tag
  * erzeugt bei erneutem Client-Rendering eine React-Warnung.
  */
-function BootstrapScript() {
-  return (
-    <Script id="js-flag" strategy="beforeInteractive">
-      {
-        "document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ry-standort-ok')==='1'){document.documentElement.setAttribute('data-standort-ok','')}}catch(e){}"
-      }
-    </Script>
-  );
-}
+const BOOTSTRAP =
+  "document.documentElement.classList.add('js');try{if(sessionStorage.getItem('ry-standort-ok')==='1'){document.documentElement.setAttribute('data-standort-ok','')}}catch(e){}";
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const standorte = await getAlleStandorte();
@@ -48,9 +49,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     // Klasse und Attribut auf <html> setzt, bevor React hydratisiert.
     <html lang="de" suppressHydrationWarning>
       <head>
-        <BootstrapScript />
       </head>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: BOOTSTRAP }} />
         {children}
         <StandortGate
           standorte={standorte.map((s) => ({ slug: s.slug, name: s.name, hinweis: s.hinweis }))}

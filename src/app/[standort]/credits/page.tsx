@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { metaFuer } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Header from "@/components/Header";
@@ -10,6 +12,11 @@ import { formatPreis } from "@/lib/format";
 import { mwstHinweis } from "@/lib/mwst";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ standort: string }> }): Promise<Metadata> {
+  const { standort } = await params;
+  return metaFuer(standort, "credits");
+}
 
 export default async function CreditsPage({
   params,

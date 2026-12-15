@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { metaFuer } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import FigurePlaceholder from "@/components/FigurePlaceholder";
@@ -6,6 +8,11 @@ import { getStandortBySlug } from "@/lib/repositories/standorte";
 import { studioContent } from "@/lib/content/standorte-content";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ standort: string }> }): Promise<Metadata> {
+  const { standort } = await params;
+  return metaFuer(standort, "studio");
+}
 
 export default async function StudioPage({
   params,

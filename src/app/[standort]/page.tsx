@@ -1,7 +1,11 @@
+import type { Metadata } from "next";
+import { metaFuer } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
 import Header from "@/components/Header";
+import JsonLd from "@/components/JsonLd";
+import { standortJsonLd } from "@/lib/seo";
 import HeroImage from "@/components/HeroImage";
 import FigurePlaceholder from "@/components/FigurePlaceholder";
 import Reveal from "@/components/Reveal";
@@ -11,6 +15,11 @@ import { formatDatumLang } from "@/lib/format";
 import { kursKurzinfo } from "@/lib/content/standorte-content";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ standort: string }> }): Promise<Metadata> {
+  const { standort } = await params;
+  return metaFuer(standort, "start");
+}
 
 /** Bilder, die sich je Standort unterscheiden. Fehlt ein Standort hier,
  * greift die Wassenberg-Variante als Fallback, bis eigene Fotos da sind. */
@@ -38,6 +47,7 @@ export default async function StartPage({
   return (
     <>
       <Header standort={{ slug: standort.slug, name: standort.name }} />
+      <JsonLd daten={standortJsonLd(standort)} />
       <main id="inhalt">
         <section className="hero">
           <HeroImage

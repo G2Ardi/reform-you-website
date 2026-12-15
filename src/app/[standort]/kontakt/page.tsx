@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { metaFuer } from "@/lib/seo";
 import { notFound } from "next/navigation";
 import Header from "@/components/Header";
 import Reveal from "@/components/Reveal";
@@ -5,6 +7,11 @@ import Flag from "@/components/Flag";
 import { getStandortBySlug } from "@/lib/repositories/standorte";
 
 export const dynamic = "force-dynamic";
+
+export async function generateMetadata({ params }: { params: Promise<{ standort: string }> }): Promise<Metadata> {
+  const { standort } = await params;
+  return metaFuer(standort, "kontakt");
+}
 
 export default async function KontaktPage({
   params,
