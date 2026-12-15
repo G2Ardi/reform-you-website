@@ -27,8 +27,8 @@
      lesbar, ohne die harten Haarlinien der früheren Didone), Fließtext,
      Knöpfe und Beschriftungen in Jost (klar, geometrisch). Als <link> auf
      Google Fonts geladen, siehe layout.tsx. */
-  --display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --sans:    "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Cormorant Garamond Variable", "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:    "Jost Variable", "Jost", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Abstaende, grosszuegig weil Marketingseite */
   --s1: 0.5rem;

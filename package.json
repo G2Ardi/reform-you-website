@@ -20,6 +20,8 @@
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "^5.3.1",
+    "@fontsource-variable/jost": "^5.3.1",
     "@prisma/client": "^6.19.3",
     "bcryptjs": "^3.0.3",
     "disposable-email-domains": "^1.0.62",

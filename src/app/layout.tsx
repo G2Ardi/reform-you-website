@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import "@fontsource-variable/cormorant-garamond/wght.css";
+import "@fontsource-variable/cormorant-garamond/wght-italic.css";
+import "@fontsource-variable/jost/wght.css";
 import "./globals.css";
 import MotionSetup from "@/components/MotionSetup";
 import StandortGate from "@/components/StandortGate";
@@ -45,20 +48,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     // Klasse und Attribut auf <html> setzt, bevor React hydratisiert.
     <html lang="de" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        {/*
-          Schrift: Cormorant Garamond für Überschriften (weich, hochwertig,
-          gut lesbar, anders als die harten Haarlinien einer Didone) und Jost
-          für Fließtext, Knöpfe und Beschriftungen (klar, geometrisch,
-          boutique-typisch). Als <link> geladen statt next/font, wie in der
-          Vorversion, damit die variable Gewichtsachse von Jost erhalten bleibt.
-        */}
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link
-          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Jost:wght@300..700&display=swap"
-          rel="stylesheet"
-        />
         <BootstrapScript />
       </head>
       <body>

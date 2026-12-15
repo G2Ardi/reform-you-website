@@ -251,7 +251,7 @@ export const datenschutz: Abschnitt[] = [
   {
     titel: "4. Website, Buchungssystem und App",
     bloecke: [
-      "Unsere Website, unser Buchungssystem und unsere App werden von uns betrieben. Die Daten werden auf Servern eines von uns beauftragten Dienstleisters in einem Rechenzentrum in Deutschland gespeichert, mit dem ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO besteht.",
+      "Unsere Website, unser Buchungssystem und unsere App werden von uns betrieben. Die Daten werden auf Servern eines von uns beauftragten Dienstleisters (DELTATEC COMPUTER IT Lösungen GmbH, Jülich) in einem Rechenzentrum in Eygelshoven in den Niederlanden und damit innerhalb der EU gespeichert. Mit dem Dienstleister besteht ein Auftragsverarbeitungsvertrag nach Art. 28 DSGVO.",
       "Beim Besuch unserer Website und bei der Nutzung der App werden technische Daten wie IP-Adresse, Gerätetyp und Zugriffszeit verarbeitet. Das ist für Betrieb und Sicherheit erforderlich (Art. 6 Abs. 1 lit. b und f DSGVO).",
       "Die App speichert Ihre Anmeldung verschlüsselt auf Ihrem Gerät. Sie enthält keine Werbe- oder Analyse-Dienste und greift nicht auf Ihren Standort zu.",
       "Ihr Konto können Sie jederzeit in der App unter Konto, Konto löschen, oder per E-Mail an info@reform-you.de löschen lassen.",
@@ -325,7 +325,7 @@ export const datenschutz: Abschnitt[] = [
     titel: "11. Cookies und vergleichbare Technologien",
     bloecke: [
       "Unsere Website und unser Buchungssystem verwenden technisch notwendige Cookies, zum Beispiel für Ihre Anmeldung. Diese dienen der Bereitstellung der ausdrücklich gewünschten Funktionen gemäß § 25 Abs. 2 TDDDG.",
-      "Nicht notwendige Technologien, insbesondere für Analyse- und Marketingzwecke, werden erst nach entsprechender Einwilligung gemäß § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO eingesetzt. Derzeit setzen wir solche Technologien nicht ein.",
+      "Nicht notwendige Technologien, insbesondere für Analyse- und Marketingzwecke, werden erst nach entsprechender Einwilligung gemäß § 25 Abs. 1 TDDDG und Art. 6 Abs. 1 lit. a DSGVO eingesetzt. Derzeit setzen wir solche Technologien nicht ein. Die auf unserer Website verwendeten Schriftarten werden von unserem eigenen Server ausgeliefert, es erfolgt dabei keine Verbindung zu Google.",
     ],
   },
   {
