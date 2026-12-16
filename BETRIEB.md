@@ -23,6 +23,9 @@ Alles wird mit `docker compose` gestartet. Es gibt keine weiteren Abhängigkeite
 - Internetzugang der VM beim Bauen (npm, Docker-Images) und später für Mails (SMTP) und Stripe
 - Eine öffentliche Adresse für reform-you.de: Reverse Proxy der Firewall oder das mitgelieferte Caddy
 - Mindestens 2 GB RAM
+- Rechenzentrum: Skylink Datacenter, Eygelshoven (Niederlande, EU)
+
+**Zuerst die Datei `SVEN-CHECKLISTE.md` lesen.** Sie sagt in zwei Teilen, was gemacht werden muss und welche Angaben dafür gebraucht werden (IP-Adresse, Ports, SMTP-Zugang, Backup-Ziel).
 
 ## Erststart
 
@@ -82,11 +85,17 @@ Rollen: Admin mit Umsatzrecht (alles, auch Umsatz und Mitarbeiter), Admin ohne U
 docker compose --profile proxy up -d
 ```
 
-Das Zertifikat holt Caddy automatisch bei Let's Encrypt. `NEXT_PUBLIC_BASE_URL` in der `.env` muss die endgültige https-Adresse sein, sie steckt in den Links der E-Mails.
+Das Zertifikat holt Caddy automatisch bei Let's Encrypt. `SITE_URL` in der `.env` muss die https-Adresse sein, unter der die Website gerade erreichbar ist, sie steckt in den Links der E-Mails und in der Rückkehr von Stripe. Nach einer Änderung `docker compose up -d`.
+
+Gleich welche Variante: Der Proxy muss `Host`, `X-Forwarded-Proto` und `X-Forwarded-For` weitergeben, komprimieren (Brotli oder Gzip), HTTP/2 sprechen und den `Server`-Kopf entfernen. Die Sicherheits-Header (HSTS, CSP, X-Frame-Options) setzt die Website selbst.
 
 ## E-Mail
 
-Ohne SMTP-Angaben verschickt die Website nichts, sie läuft aber weiter. In `.env` `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` und `SMTP_FROM` eintragen, dann `docker compose up -d`. Für die Zustellbarkeit müssen SPF, DKIM und DMARC der Domain zum Absender passen. Test: ein Kundenkonto anlegen und etwas buchen, die Bestätigung muss ankommen. Benachrichtigungen an das Studio gehen an `STUDIO_BENACHRICHTIGUNG_EMAIL` (info@reform-you.de).
+Ohne SMTP-Angaben verschickt die Website nichts, sie läuft aber weiter. In `.env` `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` und `SMTP_FROM` eintragen, dann `docker compose up -d`. Die Website gibt die Mails nur an einen SMTP-Server weiter, dieser Server muss bereitstehen.
+
+**Empfohlen: Google Workspace.** Die Mails von `reform-you.de` laufen dort bereits, SPF und DKIM passen, es ist keine DNS-Änderung nötig. Gebraucht wird ein App-Passwort für `info@reform-you.de` (Host `smtp.gmail.com`, Port 587, `SMTP_SECURE=false`) oder der SMTP-Relay-Dienst von Google.
+
+**Eigener Mailserver** (zum Beispiel Postfix) geht auch, braucht aber Reverse-DNS (PTR) für die IP, einen erweiterten SPF-Eintrag, DKIM und DMARC. Diese DNS-Einträge liegen bei Wix und werden von Lennard geändert. Ohne saubere Einrichtung landen die Mails im Spam. Test: ein Kundenkonto anlegen und etwas buchen, die Bestätigung muss ankommen. Benachrichtigungen an das Studio gehen an `STUDIO_BENACHRICHTIGUNG_EMAIL` (info@reform-you.de).
 
 ## Täglicher Job
 
@@ -158,11 +167,27 @@ Im Admin-Bereich unter `Einstellungen` lässt sich die automatische Erzeugung ei
 
 Missbrauchsschutz: Pro Handynummer gibt es höchstens einen automatischen Code (Schreibweisen wie `0170`, `+49 170` und `0049 170` zählen als dieselbe Nummer). Registrierungen mit Wegwerf-E-Mail-Adressen (Liste im Paket `disposable-email-domains`, rund 120.000 Domains) werden abgelehnt. Eine E-Mail-Bestätigung vor dem Code ist noch nicht gebaut.
 
+## Parallelbetrieb und Testadresse
+
+Bis zum Stichtag läuft die alte Website bei Wix weiter. Die neue Website im Rechenzentrum wird unter einer eigenen Adresse getestet, zum Beispiel `neu.reform-you.de` (A-Eintrag auf die IP, setzt Lennard bei Wix). `SITE_URL` ist dabei diese Testadresse. Die Test-Website bei Vercel (`app.reform-you.de`) bleibt parallel bestehen, jede Seite hat ihre eigene Datenbank. Echte Kundendaten gehören nur in die Datenbank im Rechenzentrum.
+
+Die Apps in den Stores (iPhone, Android) rufen `https://app.reform-you.de` auf. Erst wenn das Rechenzentrum geprüft ist, wird dieser A-Eintrag auf die IP im Rechenzentrum umgestellt (der bisherige CNAME auf Vercel wird dann durch den A-Eintrag ersetzt). Die Apps brauchen dafür kein Update. Dann auch `SITE_URL` auf die dann gültige Adresse setzen.
+
+Bis zum Stichtag die neue Website für Suchmaschinen sperren, damit sie nicht neben der Wix-Seite in Google auftaucht (`noindex`, Lennard sagt Bescheid, wann). Nach dem Umzug wieder öffnen.
+
+## Texte, Preise und Kurse ändern
+
+Ändern sich Kurstexte, Preise oder die Preisliste im Quellcode, übernimmt der Seed das nicht in eine bestehende Datenbank. Der Abgleich fasst Kunden, Buchungen und Termine nicht an:
+
+```
+docker compose run --rm migrate npm run db:inhalte
+```
+
 ## Domain von Wix umziehen
 
 1. Vorher beim Wix-Domaineintrag die TTL senken, falls möglich.
 2. Die Website von der Domain in Wix trennen.
-3. In den DNS-Einstellungen den A-Eintrag für `reform-you.de` und für `www` auf die öffentliche IP der Website setzen.
+3. In den DNS-Einstellungen den A-Eintrag für `reform-you.de` und für `www` auf die öffentliche IP der Website setzen. `SITE_URL` auf `https://reform-you.de` stellen und `docker compose up -d` ausführen.
 4. **Die E-Mail-Einträge (MX, SPF, DKIM, DMARC) nicht ändern.** Die Postfächer hängen an der Domain.
 5. Danach das Zertifikat prüfen und eine Testbuchung machen.
 
@@ -171,9 +196,10 @@ Missbrauchsschutz: Pro Handynummer gibt es höchstens einen automatischen Code (
 - [ ] Janina hat die echten Kurstermine im Admin angelegt (Platzhalter-Termine aus dem Test gelöscht)
 - [ ] Erster Admin angelegt, Janina hat ein eigenes Passwort, `ADMIN_PASSWORT` geändert
 - [ ] SMTP eingetragen, Testmail kommt an
-- [ ] HTTPS, `NEXT_PUBLIC_BASE_URL` stimmt
+- [ ] HTTPS, `SITE_URL` stimmt (Mail-Links, Canonical, Stripe-Rückkehr)
+- [ ] `app.reform-you.de` zeigt auf das Rechenzentrum, die App im Store funktioniert gegen die neue Adresse
 - [ ] Sicherung läuft und wurde einmal wiederhergestellt, Kopie auf ein zweites System
-- [ ] Rechtstexte (AGB, Datenschutz, Impressum) eingefügt und geprüft
+- [ ] Rechtstexte (AGB, Datenschutz, Impressum) sind eingebaut, Janina und ein Anwalt haben sie geprüft
 - [ ] Übernahme der Wix-Credits und Gutscheine zum Jahreswechsel geklärt (Import)
 - [ ] Stripe: Live-Schlüssel und Webhook eingetragen, Zahlarten aktiviert, Testbuchung erstattet
 - [ ] Auf dem Handy durchgeklickt: Standortwahl, Kursplan, Buchen, Credits, Gutschein

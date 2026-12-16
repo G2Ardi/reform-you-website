@@ -77,7 +77,7 @@ export function text(wert: unknown): string {
 
 /** Basisadresse der Website für die Rückkehr von Stripe. */
 export function ermittleOrigin(req: Request): string {
-  const gesetzt = process.env.NEXT_PUBLIC_BASE_URL;
+  const gesetzt = process.env.SITE_URL ?? process.env.NEXT_PUBLIC_BASE_URL;
   if (gesetzt) return gesetzt.replace(/\/$/, "");
   const host = req.headers.get("x-forwarded-host") ?? req.headers.get("host");
   const proto = req.headers.get("x-forwarded-proto") ?? (host?.startsWith("localhost") ? "http" : "https");

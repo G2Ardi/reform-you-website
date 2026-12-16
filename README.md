@@ -287,7 +287,8 @@ Zusätzlich zu `DATABASE_URL` (siehe oben):
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS` | SMTP-Zugangsdaten für nodemailer. Fehlen sie, wird der Mailversand übersprungen und verständlich geloggt, nichts crasht. Auf Vercel sind sie erst nach dem ordentlichen Hosting gesetzt. |
 | `SMTP_FROM` | Absenderadresse/-name, z. B. `"Janina von Reform You <info@reform-you.de>"`. |
 | `STUDIO_BENACHRICHTIGUNG_EMAIL` | Erhält bei jeder Buchung und Stornierung eine interne Benachrichtigung, Standard `info@reform-you.de`. |
-| `NEXT_PUBLIC_BASE_URL` | Basis der Links in E-Mails. Fehlt sie, nutzt der Code die Vercel-Produktions-URL, lokal `http://localhost:3000`. |
+| `SITE_URL` | Öffentliche Adresse der Website, wird zur Laufzeit gelesen. Basis für Mail-Links, Canonical, Sitemap, robots.txt und die Rückkehr von Stripe. Hat Vorrang vor `NEXT_PUBLIC_BASE_URL`. |
+| `NEXT_PUBLIC_BASE_URL` | Ersatz für `SITE_URL`, wird beim Bauen fest eingebaut. Basis der Links in E-Mails. Fehlt sie, nutzt der Code die Vercel-Produktions-URL, lokal `http://localhost:3000`. |
 | `CRON_SECRET` | Optional. Ist es gesetzt, akzeptiert `/api/cron/taeglich` nur Aufrufe mit `Authorization: Bearer <Wert>` (Vercel Cron sendet das automatisch). |
 
 ### Credits (früher Abo-Modell)
