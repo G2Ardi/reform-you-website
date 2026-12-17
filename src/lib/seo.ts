@@ -27,7 +27,8 @@ export type Seite =
   | "buchen"
   | "agb"
   | "impressum"
-  | "datenschutz";
+  | "datenschutz"
+  | "konto-loeschen";
 
 const PFAD: Record<Seite, string> = {
   start: "",
@@ -40,6 +41,7 @@ const PFAD: Record<Seite, string> = {
   agb: "/agb",
   impressum: "/impressum",
   datenschutz: "/datenschutz",
+  "konto-loeschen": "/konto-loeschen",
 };
 
 const TEXTE: Record<Seite, (ort: string) => { titel: string; beschreibung: string }> = {
@@ -79,6 +81,10 @@ const TEXTE: Record<Seite, (ort: string) => { titel: string; beschreibung: strin
   impressum: (o) => ({
     titel: `Impressum | Reform You Pilates Studio ${o}`,
     beschreibung: `Impressum des Reform You Pilates Studios ${o}: Anbieter, Inhaberin Janina Conrady, Adressen der Standorte Wassenberg und Wegberg sowie Kontakt.`,
+  }),
+  "konto-loeschen": (o) => ({
+    titel: `Konto löschen | Reform You Pilates Studio ${o}`,
+    beschreibung: "So löschst du dein Konto bei Reform You: direkt in der App oder per E-Mail. Hier steht, was gelöscht wird und was wir aufbewahren müssen.",
   }),
   datenschutz: (o) => ({
     titel: `Datenschutzerklärung | Reform You Pilates ${o}`,

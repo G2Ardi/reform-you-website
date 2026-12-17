@@ -107,6 +107,9 @@ export default function Footer({ standort, bookingUrl }: FooterProps) {
             <li>
               <Link href={`${basis}/datenschutz`}>Datenschutz</Link>
             </li>
+            <li>
+              <Link href={`${basis}/konto-loeschen`}>Konto löschen</Link>
+            </li>
           </ul>
         </div>
       </div>

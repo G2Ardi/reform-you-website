@@ -15,6 +15,7 @@ const SEITEN: { pfad: string; prioritaet: number; haeufigkeit: "daily" | "weekly
   { pfad: "/agb", prioritaet: 0.2, haeufigkeit: "yearly" },
   { pfad: "/impressum", prioritaet: 0.2, haeufigkeit: "yearly" },
   { pfad: "/datenschutz", prioritaet: 0.2, haeufigkeit: "yearly" },
+  { pfad: "/konto-loeschen", prioritaet: 0.2, haeufigkeit: "yearly" },
 ];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {

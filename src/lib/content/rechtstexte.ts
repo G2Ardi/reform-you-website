@@ -369,3 +369,41 @@ export const datenschutz: Abschnitt[] = [
     ],
   },
 ];
+
+/** Seite "Konto löschen": Google und Apple verlangen eine öffentliche Adresse, auf der man die Löschung auch ohne App beantragen kann. */
+export const kontoLoeschen: Abschnitt[] = [
+  {
+    titel: "1. In der App löschen",
+    bloecke: [
+      "Öffne die Reform You App, gehe auf Konto und tippe auf Konto löschen. Gib zur Bestätigung dein Passwort ein. Dein Konto wird sofort gelöscht.",
+    ],
+  },
+  {
+    titel: "2. Per E-Mail löschen lassen",
+    bloecke: [
+      "Schreibe uns von der E-Mail-Adresse, mit der du dich registriert hast, an info@reform-you.de und bitte um die Löschung deines Kontos. Wir löschen es und bestätigen dir die Löschung, spätestens innerhalb eines Monats.",
+      "Du erreichst uns auch telefonisch unter +49 160 2910068.",
+    ],
+  },
+  {
+    titel: "3. Was gelöscht wird",
+    bloecke: [
+      [
+        "dein Konto mit Name, E-Mail-Adresse, Adresse und Passwort",
+        "deine Buchungen, Wartelisteneinträge und Anmeldungen zu Kursen",
+        "deine Credits und dein Guthaben (sie verfallen ohne Erstattung)",
+      ],
+      "Kommende Buchungen werden vorher storniert, damit Plätze für andere frei werden.",
+    ],
+  },
+  {
+    titel: "4. Was wir aufbewahren müssen",
+    bloecke: [
+      [
+        "Zahlungsbelege, soweit das Steuerrecht es verlangt (sechs bis zehn Jahre)",
+        "die Handynummer ohne weitere Angaben, damit der Willkommenscode nicht mehrfach vergeben wird (berechtigtes Interesse)",
+      ],
+      "Alle übrigen Daten sind danach gelöscht. Weitere Informationen stehen in der Datenschutzerklärung.",
+    ],
+  },
+];
