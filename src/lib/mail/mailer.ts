@@ -26,6 +26,16 @@ function smtpKonfiguriert(): boolean {
   return user === pass;
 }
 
+/** Rechnername für den EHLO, abgeleitet von der Adresse der Website. */
+function heloName(): string {
+  const basis = process.env.SITE_URL ?? process.env.NEXT_PUBLIC_BASE_URL ?? "https://reform-you.de";
+  try {
+    return new URL(basis).hostname;
+  } catch {
+    return "reform-you.de";
+  }
+}
+
 function holeTransporter(): Transporter | null {
   if (transporter !== undefined) return transporter;
 
@@ -45,6 +55,9 @@ function holeTransporter(): Transporter | null {
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT ?? 587),
     secure: process.env.SMTP_SECURE === "true",
+    // Eigener Rechnername im EHLO. Ohne Angabe nimmt nodemailer bei einem Rechnernamen ohne Punkt
+    // "[127.0.0.1]", und Google lehnt das mit "421 Try again later" ab.
+    name: heloName(),
     ...(process.env.SMTP_USER ? { auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } } : {}),
   });
   return transporter;
