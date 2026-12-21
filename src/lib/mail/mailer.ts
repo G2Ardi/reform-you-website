@@ -13,8 +13,17 @@ import nodemailer, { type Transporter } from "nodemailer";
 let transporter: Transporter | null | undefined;
 let warnungGezeigt = false;
 
+/**
+ * Zwei Betriebsarten: mit Benutzer und Passwort (SMTP_USER und SMTP_PASS) oder
+ * ohne Anmeldung, wenn der Mailanbieter den Server per IP-Adresse freigibt
+ * (zum Beispiel der SMTP-Relay-Dienst von Google Workspace). Ein Benutzer
+ * ohne Passwort ist unvollständig und wird nicht benutzt.
+ */
 function smtpKonfiguriert(): boolean {
-  return Boolean(process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS);
+  if (!process.env.SMTP_HOST) return false;
+  const user = Boolean(process.env.SMTP_USER);
+  const pass = Boolean(process.env.SMTP_PASS);
+  return user === pass;
 }
 
 function holeTransporter(): Transporter | null {
@@ -36,7 +45,7 @@ function holeTransporter(): Transporter | null {
     host: process.env.SMTP_HOST,
     port: Number(process.env.SMTP_PORT ?? 587),
     secure: process.env.SMTP_SECURE === "true",
-    auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+    ...(process.env.SMTP_USER ? { auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS } } : {}),
   });
   return transporter;
 }
